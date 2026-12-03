@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIPJASA — Paket &amp; Pemesanan Jasa Pelanggan</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & CUSTOM PROPERTIES
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-soft-blue: #eef4ff;
+      --bg-navy: #0b162c;
+      --bg-navy-soft: #132342;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-blue: #2563eb;
+      --accent-blue-hover: #1d4ed8;
+      --accent-yellow: #fde047;
+      --border-light: #dbeafe;
+      --border-card: #e2e8f0;
+      --shadow-card: 0 14px 34px rgba(15, 23, 42, 0.07);
+      --shadow-form: 0 20px 44px rgba(11, 22, 44, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 32px 18px 56px;
+    }
+
+    /* ==========================================================================
+       3. TOP HEADER BAR (SIPJASA CUSTOMER ONLY)
+       ========================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .top-bar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 18px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: #1a66ff;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      flex-shrink: 0;
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .brand-name span {
+      color: #1a66ff;
+    }
+
+    .role-pill {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 7px 20px;
+      border-radius: 999px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       4. TWO-COLUMN TRIPWIRE MAIN LAYOUT
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .pill-dark {
+      display: inline-block;
+      width: fit-content;
+      background: var(--bg-navy);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 3.9vw, 42px);
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--bg-navy);
+      letter-spacing: -0.02em;
+    }
+
+    .highlight-yellow {
+      background: var(--accent-yellow);
+      color: var(--bg-navy);
+      padding: 0 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. CUSTOMER VALUE CARDS & CONCISE 4-STEP GUIDE
+       ========================================================================== */
+    .benefits-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .benefit-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .benefit-tag {
+      flex-shrink: 0;
+      background: var(--bg-soft-blue);
+      border: 1px solid var(--border-light);
+      color: var(--accent-blue);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      margin-top: 2px;
+    }
+
+    .benefit-item h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--bg-navy);
+      margin-bottom: 3px;
+    }
+
+    .benefit-item p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .guide-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .guide-badge {
+      display: inline-block;
+      background: var(--bg-soft-blue);
+      color: var(--accent-blue);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .guide-card h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--bg-navy);
+      margin-bottom: 4px;
+    }
+
+    .guide-intro {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--bg-navy);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .step-row strong {
+      display: block;
+      font-size: 14px;
+      color: var(--bg-navy);
+      margin-bottom: 2px;
+    }
+
+    .step-row span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       6. RIGHT PACKAGE SELECTOR & ORDER CARD
+       ========================================================================== */
+    .package-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-form);
+      border: 1px solid var(--border-card);
+      position: sticky;
+      top: 84px;
+    }
+
+    .package-card-top {
+      background: var(--bg-navy);
+      color: #ffffff;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .package-card-top span:first-child {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #e2e8f0;
+    }
+
+    .save-pill {
+      background: var(--accent-yellow);
+      color: var(--bg-navy);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .package-card-body {
+      padding: 24px;
+    }
+
+    .package-heading {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--bg-navy);
+      margin-bottom: 4px;
+    }
+
+    .package-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .tier-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tier-btn {
+      background: #f8fafc;
+      border: 1.5px solid var(--border-card);
+      border-radius: 12px;
+      padding: 11px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tier-btn strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--bg-navy);
+      line-height: 1.25;
+    }
+
+    .tier-btn span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .tier-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
+    .tier-btn.active strong,
+    .tier-btn.active span {
+      color: #ffffff;
+    }
+
+    .selected-box {
+      background: var(--bg-soft-blue);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .selected-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .selected-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .strike-price {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .selected-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .selected-title-row h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--bg-navy);
+    }
+
+    .tier-price-badge {
+      background: var(--accent-yellow);
+      color: var(--bg-navy);
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 9px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feature-list li {
+      font-size: 13.5px;
+      color: var(--text-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      color: var(--accent-blue);
+      font-weight: 800;
+    }
+
+    .btn-order {
+      width: 100%;
+      background: var(--accent-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-order:hover {
+      background: var(--accent-blue-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       7. CUSTOMER ORDER / PACKAGE MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 22, 44, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-form);
+      border: 1px solid var(--border-card);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .modal-top h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--bg-navy);
+    }
+
+    .btn-close {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .modal-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--bg-navy);
+      margin-bottom: 6px;
+    }
+
+    .form-label span {
+      color: #dc2626;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+    }
+
+    .form-control:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--accent-blue);
+    }
+
+    .modal-feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--bg-navy);
+      font-size: 13px;
+    }
+
+    .modal-feedback.active {
+      display: block;
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .package-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .role-pill {
+        font-size: 12px;
+        padding: 6px 16px;
+      }
+
+      .tier-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Brand & Customer Role Header -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="#" class="brand-info">
+        <div class="brand-icon">S</div>
+        <div class="brand-text-wrap">
+          <span class="brand-name">SIP<span>Jasa</span></span>
+        </div>
+      </a>
+      <span class="role-pill">Khusus Pelanggan</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <main class="main-grid">
+      <!-- Left Column: Hero Offer, Value Cards & Concise 4-Step Guide -->
+      <section class="left-column">
+        <span class="pill-dark">JASA TERVERIFIKASI • PAKET HEMAT PELANGGAN</span>
+
+        <h1 class="hero-title">
+          Pesan Jasa Rumah Tangga Terverifikasi <span class="highlight-yellow">Lebih Hemat di SIPJASA!</span>
+        </h1>
+
+        <p class="hero-desc">
+          Pilih layanan sesuai kebutuhan rumah Anda dengan slot jadwal jelas, tanpa repot mencari kontak acak, dan nikmati harga paket lebih hemat untuk kunjungan berkala.
+        </p>
+
+        <div class="benefits-stack">
+          <div class="benefit-item">
+            <span class="benefit-tag">TERVERIFIKASI</span>
+            <div>
+              <h3>Mitra Terverifikasi &amp; Jadwal Jelas</h3>
+              <p>Lihat informasi layanan, jenis pekerjaan, dan ketersediaan slot jadwal mitra sebelum memesan agar lebih tenang di rumah.</p>
+            </div>
+          </div>
+
+          <div class="benefit-item">
+            <span class="benefit-tag">JADWAL JELAS</span>
+            <div>
+              <h3>Slot Waktu Teratur &amp; Status Terpantau</h3>
+              <p>Sesuaikan hari dan jam kunjungan dengan agenda Anda serta pantau status pesanan hingga pekerjaan selesai.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <span class="guide-badge">Panduan Praktis</span>
+          <h2>Cara Pemesanan &amp; Penggunaan Paket Layanan Pelanggan SIPJASA</h2>
+          <p class="guide-intro">Ikuti 4 langkah singkat berikut untuk memesan dan memakai paket jasa rumah tangga:</p>
+
+          <ol class="steps-list">
+            <li class="step-row">
+              <span class="step-num">1</span>
+              <div>
+                <strong>Pilih Opsi atau Paket Layanan</strong>
+                <span>Tentukan Pesan Sekali Jalan untuk kebutuhan satuan atau Paket Hemat untuk kunjungan berulang.</span>
+              </div>
+            </li>
+            <li class="step-row">
+              <span class="step-num">2</span>
+              <div>
+                <strong>Sesuaikan Jadwal &amp; Lokasi Rumah</strong>
+                <span>Pilih slot waktu yang tersedia dan tuliskan detail kebutuhan serta alamat Anda dengan jelas.</span>
+              </div>
+            </li>
+            <li class="step-row">
+              <span class="step-num">3</span>
+              <div>
+                <strong>Konfirmasi &amp; Gunakan Kuota Paket</strong>
+                <span>Jadwal kunjungan dikunci sesuai paket aktif, sehingga kunjungan berikutnya cukup dijadwalkan ulang.</span>
+              </div>
+            </li>
+            <li class="step-row">
+              <span class="step-num">4</span>
+              <div>
+                <strong>Pantau Progres Hingga Selesai</strong>
+                <span>Ikuti status pesanan mulai dari konfirmasi jadwal, pengerjaan di lokasi, hingga pekerjaan tuntas.</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Right Column: Interactive Customer Package Selector & Order Card -->
+      <aside class="package-card">
+        <div class="package-card-top">
+          <span>Paket &amp; Opsi Layanan</span>
+          <span class="save-pill">HEMAT HINGGA 25%</span>
+        </div>
+
+        <div class="package-card-body">
+          <h2 class="package-heading">Pilih Paket Layanan Pelanggan</h2>
+          <p class="package-sub">Klik paket untuk melihat rincian kunjungan, estimasi hemat, dan manfaatnya.</p>
+
+          <div class="tier-tabs" role="tablist" aria-label="Pilihan Paket Layanan Pelanggan">
+            <button type="button" class="tier-btn active" data-tier="sekali" role="tab" aria-selected="true">
+              <strong>Sekali Jalan</strong>
+              <span>Mulai Rp 75.000</span>
+            </button>
+            <button type="button" class="tier-btn" data-tier="hemat2x" role="tab" aria-selected="false">
+              <strong>Paket 2x Kunjungan</strong>
+              <span>Rp 135.000</span>
+            </button>
+            <button type="button" class="tier-btn" data-tier="bulanan" role="tab" aria-selected="false">
+              <strong>Paket Bulanan</strong>
+              <span>Rp 240.000</span>
+            </button>
+          </div>
+
+          <div class="selected-box">
+            <div class="selected-meta">
+              <span class="selected-tag" id="tierTag">Opsi Fleksibel • 1x Kunjungan</span>
+              <span class="strike-price" id="tierStrike">Normal: Rp 85.000</span>
+            </div>
+            <div class="selected-title-row">
+              <h3 id="tierTitle">Pesan Sekali Jalan</h3>
+              <span class="tier-price-badge" id="tierPrice">Mulai Rp 75.000</span>
+            </div>
+            <ul class="feature-list" id="tierFeatures">
+              <li>Cocok untuk kebutuhan satuan (service AC, kebersihan titik tertentu, atau perbaikan ringan).</li>
+              <li>Pilih slot jadwal sesuai waktu luang Anda dengan rincian layanan yang jelas.</li>
+              <li>Pantau status pesanan langsung dari konfirmasi hingga pekerjaan selesai.</li>
+            </ul>
+          </div>
+
+          <button type="button" class="btn-order" id="openOrderModal">
+            Pesan Sekali Jalan Sekarang &rarr;
+          </button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Customer Order / Package Modal -->
+  <div class="modal-backdrop" id="orderModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="modalTitle">Pemesanan Layanan SIPJASA</h3>
+        <button type="button" class="btn-close" id="closeOrderModal" aria-label="Tutup">&times;</button>
+      </div>
+      <p class="modal-desc" id="modalSubtitle">
+        Lengkapi data singkat di bawah ini untuk memesan paket layanan rumah tangga di SIPJASA.
+      </p>
+
+      <form id="customerOrderForm">
+        <div class="form-group">
+          <label class="form-label" for="namaPelanggan">Nama Lengkap <span>*</span></label>
+          <input type="text" id="namaPelanggan" class="form-control" placeholder="Contoh: Nisa Rahmawati" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="waPelanggan">Nomor WhatsApp Aktif <span>*</span></label>
+          <input type="text" id="waPelanggan" class="form-control" placeholder="Contoh: 0812xxxxxxxx" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="areaJadwal">Area &amp; Rencana Jadwal <span>*</span></label>
+          <input type="text" id="areaJadwal" class="form-control" placeholder="Contoh: Kebayoran Baru — Besok pagi" required />
+        </div>
+        <button type="submit" class="btn-order">Konfirmasi Pesanan Paket</button>
+      </form>
+
+      <div class="modal-feedback" id="modalFeedback"></div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Escapes special HTML characters before injecting dynamic strings into the DOM.
+     */
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    const customerTierData = {
+      sekali: {
+        tag: "Opsi Fleksibel • 1x Kunjungan",
+        strike: "Normal: Rp 85.000",
+        title: "Pesan Sekali Jalan",
+        price: "Mulai Rp 75.000",
+        cta: "Pesan Sekali Jalan Sekarang \u2192",
+        features: [
+          "Cocok untuk kebutuhan satuan (service AC, kebersihan titik tertentu, atau perbaikan ringan).",
+          "Pilih slot jadwal sesuai waktu luang Anda dengan rincian layanan yang jelas.",
+          "Pantau status pesanan langsung dari konfirmasi hingga pekerjaan selesai."
+        ]
+      },
+      hemat2x: {
+        tag: "Paket Hemat • 2x Kunjungan Terjadwal",
+        strike: "Normal: Rp 160.000 (Hemat Rp 25.000)",
+        title: "Paket Hemat 2x Kunjungan",
+        price: "Rp 135.000",
+        cta: "Pesan Paket Hemat 2x Kunjungan \u2192",
+        features: [
+          "Dapatkan 2x slot kunjungan layanan rumah tangga dengan harga paket lebih hemat.",
+          "Atur jadwal kunjungan pertama dan kedua sesuai kebutuhan perawatan berkala Anda.",
+          "Lebih praktis tanpa perlu mengulang proses pencarian awal di setiap kunjungan."
+        ]
+      },
+      bulanan: {
+        tag: "Paket Rutin • 4x Kunjungan / Bulan",
+        strike: "Normal: Rp 320.000 (Hemat Rp 80.000 / 25%)",
+        title: "Paket Rumah Rapi Bulanan",
+        price: "Rp 240.000",
+        cta: "Aktifkan Paket Rumah Rapi Bulanan \u2192",
+        features: [
+          "Dirancang untuk menjaga kebersihan dan kerapian rumah secara rutin sepanjang bulan.",
+          "Prioritas penjadwalan slot mingguan dengan rincian kunjungan yang teratur.",
+          "Pantau seluruh riwayat dan status kunjungan bulanan secara rapi di SIPJASA."
+        ]
+      }
+    };
+
+    let selectedCustomerTier = "sekali";
+    const tierButtons = document.querySelectorAll(".tier-btn");
+    const tierTag = document.getElementById("tierTag");
+    const tierStrike = document.getElementById("tierStrike");
+    const tierTitle = document.getElementById("tierTitle");
+    const tierPrice = document.getElementById("tierPrice");
+    const tierFeatures = document.getElementById("tierFeatures");
+    const openOrderModalBtn = document.getElementById("openOrderModal");
+
+    /**
+     * Updates the selected customer package card and active tab indicator.
+     */
+    function renderCustomerTier(tierKey) {
+      selectedCustomerTier = tierKey in customerTierData ? tierKey : "sekali";
+      const item = customerTierData[selectedCustomerTier];
+
+      tierButtons.forEach(function (btn) {
+        const isActive = btn.dataset.tier === selectedCustomerTier;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+
+      tierTag.textContent = item.tag;
+      tierStrike.textContent = item.strike;
+      tierTitle.textContent = item.title;
+      tierPrice.textContent = item.price;
+      openOrderModalBtn.textContent = item.cta;
+      tierFeatures.innerHTML = item.features
+        .map(function (feat) {
+          return "<li>" + escapeHtml(feat) + "</li>";
+        })
+        .join("");
+    }
+
+    tierButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        renderCustomerTier(btn.dataset.tier);
+      });
+    });
+
+    // Customer order modal controls & submission handler
+    const orderModal = document.getElementById("orderModal");
+    const closeOrderModal = document.getElementById("closeOrderModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const customerOrderForm = document.getElementById("customerOrderForm");
+    const modalFeedback = document.getElementById("modalFeedback");
+
+    function closeCustomerOrderModal() {
+      orderModal.classList.remove("open");
+      orderModal.setAttribute("aria-hidden", "true");
+    }
+
+    openOrderModalBtn.addEventListener("click", function () {
+      const selected = customerTierData[selectedCustomerTier];
+      modalTitle.textContent = "Pesan — " + selected.title;
+      modalSubtitle.textContent =
+        "Paket terpilih: " + selected.title + " (" + selected.price + "). Isi data singkat di bawah ini.";
+      modalFeedback.classList.remove("active");
+      modalFeedback.innerHTML = "";
+      orderModal.classList.add("open");
+      orderModal.setAttribute("aria-hidden", "false");
+    });
+
+    closeOrderModal.addEventListener("click", closeCustomerOrderModal);
+
+    orderModal.addEventListener("click", function (event) {
+      if (event.target === orderModal) {
+        closeCustomerOrderModal();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && orderModal.classList.contains("open")) {
+        closeCustomerOrderModal();
+      }
+    });
+
+    customerOrderForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const nama = document.getElementById("namaPelanggan").value.trim();
+      const wa = document.getElementById("waPelanggan").value.trim();
+      const areaJadwal = document.getElementById("areaJadwal").value.trim();
+      const selected = customerTierData[selectedCustomerTier];
+
+      if (!nama || !wa || !areaJadwal) {
+        return;
+      }
+
+      modalFeedback.innerHTML =
+        "<strong>Pesanan Paket Tercatat!</strong><br />" +
+        "Pelanggan: " + escapeHtml(nama) + " (" + escapeHtml(wa) + ")<br />" +
+        "Paket: " + escapeHtml(selected.title) + " — " + escapeHtml(selected.price) + "<br />" +
+        "Area &amp; Jadwal: " + escapeHtml(areaJadwal) + ".";
+      modalFeedback.classList.add("active");
+    });
+  </script>
+</body>
+</html>
